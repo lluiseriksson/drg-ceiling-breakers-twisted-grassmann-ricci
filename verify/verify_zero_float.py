@@ -710,20 +710,20 @@ def run_suite2():
                         is_cls = True
                     elif t_gq >= 2 and s_gq <= t_gq * t_gq:
                         is_cls = True
-                # Latin Square L_g(n): unique/geometric by Bruck (1963) for n > (g-1)^3 + ... (at g=3: n > 7; all M<0 have n >= 24)
+                # Latin Square L_g(n): unique/geometric by Bruck (1963) for n > (1/2)(g-1)(g^3-g^2+g+2) (at g=3: n > 23; all M<0 have n >= 24)
                 rn = isqrt_exact(v)
                 if rn * rn == v and rn > 1 and k % (rn - 1) == 0:
                     g = k // (rn - 1)
                     if mu == g * (g - 1) and lam == (rn - 2) + (g - 1) * (g - 2):
-                        if (g == 2 and rn != 4) or (g == 3 and rn > 7):
+                        if (g == 2 and rn != 4) or (g == 3 and rn > 23):
                             is_cls = True
-                # Steiner S(2, K, V): unique/geometric by Bose (1963) for r > (K-1)*(K^2-K+1) + K (at K=3: r > 15; all M<0 have r >= 39)
+                # Steiner S(2, K, V): unique/geometric by Bose (1963) for r > (1/2)(K(K-1)+K(K+1)(K^2-2K+2)) (at K=3: r > 33; all M<0 have r >= 39)
                 rk = isqrt_exact(mu)
                 if rk * rk == mu and rk >= 2 and k % rk == 0:
                     r_st = k // rk + 1
                     V_st = 1 + r_st * (rk - 1)
                     if lam == (rk - 1) ** 2 + (r_st - 2) and v == (V_st * r_st) // rk:
-                        if rk == 3 and r_st > 15:
+                        if rk == 3 and r_st > 33:
                             is_cls = True
                 if is_cls:
                     classical_closed += 1
@@ -1049,7 +1049,7 @@ def run_suite4():
                 cw ^= G24_bits[i]
         w24[cw.bit_count()] += 1
         w23[(cw & mask23).bit_count()] += 1
-        # Shortened [22, 12, 6]: puncture two coordinates of [24, 12, 8] (twice-punctured Golay has d=6, 2^10=1024 cosets!)
+        # Twice-punctured [22, 12, 6]: puncture two coordinates of [24, 12, 8] (twice-punctured Golay has d=6, 2^10=1024 cosets!)
         w22[(cw & mask22).bit_count()] += 1
     assert sorted(w24.items()) == [(0, 1), (8, 759), (12, 2576), (16, 759), (24, 1)]
     assert min(w for w in w23 if w > 0) == 7
