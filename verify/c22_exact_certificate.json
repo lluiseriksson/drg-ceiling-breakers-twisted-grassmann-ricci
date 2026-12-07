@@ -1,8 +1,30 @@
 {
   "arr_id": "ARR-2026-7P63PBWP1H9E5S2S",
   "ast_audit": "ZERO_FLOAT_AST_CLEAN",
-  "master_sha256": "b66eb4a1f78e7752e71d36814404e910846eee1621f92f4f763d78ef82adc934",
+  "master_sha256": "d6614c43b668bf34e187d1e8bf7b49b6c4b48ed242f0616decf0ff062a712370",
   "suite1_locally_petersen_ceiling_breakers": {
+    "Cameron_231v_D2_mu3": {
+      "a1": 9,
+      "breaks_ceiling": true,
+      "c2": 3,
+      "cartan_schur_exact_match": true,
+      "ceiling": "2083/924",
+      "deficit": "-155/231",
+      "diameter": 2,
+      "exact_kappa": "19/12",
+      "inertia_at_ceiling": [
+        24,
+        5,
+        1
+      ],
+      "inertia_at_kappa": [
+        25,
+        0,
+        5
+      ],
+      "k": 30,
+      "v": 231
+    },
     "Conway_Smith_63v": {
       "a1": 3,
       "breaks_ceiling": true,
@@ -144,10 +166,10 @@
       }
     },
     "srg_scan_v_le_2000": {
-      "all_remaining_have_mu_eq_2": true,
-      "closed_by_GQ_Tn_Latin_Steiner": 126,
-      "remaining_sporadic_count": 10,
-      "remaining_sporadic_tuples": [
+      "closed_by_unique_geometric_families": 124,
+      "mu_scan_upper_bound_analytic": 1001,
+      "remaining_unclassified_count": 11,
+      "remaining_unclassified_tuples": [
         {
           "k": 14,
           "lam": 3,
@@ -207,14 +229,27 @@
           "lam": 15,
           "mu": 2,
           "v": 1961
+        },
+        {
+          "k": 84,
+          "lam": 20,
+          "mu": 4,
+          "v": 1408
         }
       ],
+      "resolved_D2_mu3_ceiling_breaker": {
+        "k": 30,
+        "lam": 9,
+        "mu": 3,
+        "status": "CEILING_BREAKER_19_12",
+        "v": 231
+      },
       "total_feasible_mu_ge_2_M_neg": 136
     }
   },
   "suite3_twisted_grassmann_all_qe": {
     "Jtilde_2_5_2": {
-      "D_squarefree_part": 37,
+      "D_nonsquare": 37,
       "J_excited_min_f_xbig": "57/4",
       "P_poly": "x^2 - 8*x - 21",
       "a1": 17,
@@ -252,7 +287,7 @@
       "v": 155
     },
     "Jtilde_2_7_3": {
-      "D_squarefree_part": 197,
+      "D_nonsquare": 197,
       "J_excited_min_f_xbig": "611/12",
       "P_poly": "x^2 - 24*x - 53",
       "a1": 41,
@@ -290,7 +325,7 @@
       "v": 11811
     },
     "Jtilde_3_5_2": {
-      "D_squarefree_part": 153,
+      "D_nonsquare": 153,
       "J_excited_min_f_xbig": "219/4",
       "P_poly": "x^2 - 31*x - 104",
       "a1": 47,
@@ -329,15 +364,6 @@
     }
   },
   "suite4_golay_coset_drgs": {
-    "Binary_Golay_22_12_6_1024v": {
-      "D": 3,
-      "a1": 0,
-      "c2": 2,
-      "exact_kappa": "1/1024",
-      "k": 22,
-      "min_distance": 6,
-      "v": 1024
-    },
     "Binary_Golay_23_12_7_2048v": {
       "D": 3,
       "a1": 0,
@@ -393,6 +419,15 @@
         "8": 330,
         "9": 110
       }
+    },
+    "Twice_Punctured_Binary_Golay_22_12_6_1024v": {
+      "D": 3,
+      "a1": 0,
+      "c2": 2,
+      "exact_kappa": "1/1024",
+      "k": 22,
+      "min_distance": 6,
+      "v": 1024
     }
   },
   "suite5_sporadic_drgs": {

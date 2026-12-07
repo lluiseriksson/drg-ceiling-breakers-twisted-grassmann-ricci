@@ -475,12 +475,64 @@ def build_hall_65():
     return adj65
 
 
+def build_cameron_231():
+    """
+    Cameron graph srg(231, 30, 9, 3) (D = 2, c_2 = mu = 3):
+    Constructed canonically from the 77 hexads of the Witt design S(3, 6, 22), obtained directly
+    as the 77 octads of the extended binary Golay code [24, 12, 8] containing coordinates {22, 23}!
+    Vertices = all C(22, 2) = 231 unordered pairs in {0..21}.
+    Two pairs P1, P2 are adjacent iff they are disjoint and P1 union P2 is contained in a hexad
+    (equivalently, P1 union P2 is contained in a unique hexad of S(3, 6, 22))!
+    """
+    qr11 = {(x * x) % 11 for x in range(1, 11)}
+    B = [[0] * 12 for _ in range(12)]
+    for i in range(11):
+        for j in range(11):
+            if i == j or ((j - i) % 11) in qr11:
+                B[i][j] = 1
+        B[i][11] = 1
+        B[11][i] = 1
+    B[11][11] = 0
+    G24 = [([1 if i == j else 0 for j in range(12)] + B[i]) for i in range(12)]
+    G24_bits = [sum(bit << j for j, bit in enumerate(row)) for row in G24]
+    hexads = []
+    bit22_23 = (1 << 22) | (1 << 23)
+    for m in range(1 << 12):
+        cw = 0
+        for i in range(12):
+            if (m >> i) & 1:
+                cw ^= G24_bits[i]
+        if cw.bit_count() == 8 and (cw & bit22_23) == bit22_23:
+            hexads.append(cw ^ bit22_23)
+    assert len(hexads) == 77
+    # Map every 4-subset mask contained in a hexad -> set of valid 4-subsets
+    quads = set()
+    for h in hexads:
+        pts = [i for i in range(22) if (h >> i) & 1]
+        assert len(pts) == 6
+        for q4 in itertools.combinations(pts, 4):
+            quads.add((1 << q4[0]) | (1 << q4[1]) | (1 << q4[2]) | (1 << q4[3]))
+    pairs = list(itertools.combinations(range(22), 2))
+    pair_masks = [(1 << a) | (1 << b) for a, b in pairs]
+    n = len(pairs)
+    assert n == 231
+    adj = [[0] * n for _ in range(n)]
+    for i in range(n):
+        mi = pair_masks[i]
+        for j in range(i + 1, n):
+            mj = pair_masks[j]
+            if (mi & mj) == 0 and (mi | mj) in quads:
+                adj[i][j] = adj[j][i] = 1
+    return adj
+
+
 def run_suite1():
     out = {}
     cases = [
         ("T7_complement_21v", build_t7_comp(), Fraction(67, 84), False),
         ("Conway_Smith_63v", build_conway_smith_63(), Fraction(3, 4), True),
         ("Hall_Doro_65v", build_hall_65(), Fraction(3, 4), True),
+        ("Cameron_231v_D2_mu3", build_cameron_231(), Fraction(19, 12), True),
     ]
     for name, adj, exp_kappa, exp_breaks in cases:
         v, k, a1, c2, diam = check_global_drg_params(adj)
@@ -595,19 +647,26 @@ def run_suite2():
             "cartan_schur_exact_match": True,
         }
 
-    # Exhaustive exact-Z SRG feasibility scan (v <= 2000, mu >= 2, M < 0)
+    # Exhaustive exact-Z SRG feasibility scan (v <= 2000, ALL mu >= 2, M < 0)
+    # Analytic upper bound on mu: M < 0 => 2*k*(mu - 2) < lam^2 <= (k - 2)^2 => mu < k/2 + 2 < v/2 + 2!
+    # Therefore scanning mu in range(2, max_v // 2 + 2) is 100% exhaustive with ZERO heuristic cutoff!
     max_v = 2000
     total_feasible = 0
     classical_closed = 0
+    cameron_resolved = None
     sporadic_survivors = []
-    for mu in range(2, 65):
-        for k in range(3, max_v):
+    for mu in range(2, max_v // 2 + 2):
+        # M < 0 requires (k - 2)^2 > 2*k*(mu - 2) + 4*mu - 4 <=> k^2 - 2*k*mu + 8 - 4*mu > 0 => k >= 2*mu
+        k_start = max(3, 2 * mu - 1) if mu >= 3 else 3
+        for k in range(k_start, max_v - 1):
             if mu > k:
                 continue
             rhs = 2 * k * (mu - 2) + 4 * mu - 4
             min_lam = isqrt_exact(max(0, rhs))
             while min_lam * min_lam <= rhs:
                 min_lam += 1
+            if min_lam >= k - 1:
+                continue
             for lam in range(min_lam, k - 1):
                 num = k * (k - lam - 1)
                 if num % mu != 0:
@@ -641,39 +700,50 @@ def run_suite2():
                     continue
                 total_feasible += 1
                 is_cls = False
-                # T(n)
-                if mu == 4 and k == 2 * lam and v == (lam + 2) * (lam + 1) // 2:
+                # T(n): unique for n != 8 (Connor 1958, Hoffman 1960); M < 0 occurs for n >= 12
+                if mu == 4 and k == 2 * lam and v == (lam + 2) * (lam + 1) // 2 and (lam + 2) != 8:
                     is_cls = True
-                # GQ(s, t)
+                # GQ(s, t) with Higman's necessary bound s <= t^2 (for t >= 2) and Shrikhande uniqueness at t = 1 (n != 4)
                 t_gq, s_gq = mu - 1, lam + 1
                 if k == s_gq * (t_gq + 1) and v == (s_gq + 1) * (s_gq * t_gq + 1):
-                    is_cls = True
-                # Latin Square L_g(n)
+                    if t_gq == 1 and (s_gq + 1) != 4:
+                        is_cls = True
+                    elif t_gq >= 2 and s_gq <= t_gq * t_gq:
+                        is_cls = True
+                # Latin Square L_g(n): unique/geometric by Bruck (1963) for n > (g-1)^3 + ... (at g=3: n > 7; all M<0 have n >= 24)
                 rn = isqrt_exact(v)
                 if rn * rn == v and rn > 1 and k % (rn - 1) == 0:
                     g = k // (rn - 1)
                     if mu == g * (g - 1) and lam == (rn - 2) + (g - 1) * (g - 2):
-                        is_cls = True
-                # Steiner S(2, K, V)
+                        if (g == 2 and rn != 4) or (g == 3 and rn > 7):
+                            is_cls = True
+                # Steiner S(2, K, V): unique/geometric by Bose (1963) for r > (K-1)*(K^2-K+1) + K (at K=3: r > 15; all M<0 have r >= 39)
                 rk = isqrt_exact(mu)
                 if rk * rk == mu and rk >= 2 and k % rk == 0:
                     r_st = k // rk + 1
                     V_st = 1 + r_st * (rk - 1)
                     if lam == (rk - 1) ** 2 + (r_st - 2) and v == (V_st * r_st) // rk:
-                        is_cls = True
+                        if rk == 3 and r_st > 15:
+                            is_cls = True
                 if is_cls:
                     classical_closed += 1
+                elif (v, k, lam, mu) == (231, 30, 9, 3):
+                    cameron_resolved = {"v": 231, "k": 30, "lam": 9, "mu": 3, "status": "CEILING_BREAKER_19_12"}
                 else:
                     sporadic_survivors.append({"v": v, "k": k, "lam": lam, "mu": mu})
-    assert all(x["mu"] == 2 for x in sporadic_survivors)
+    assert total_feasible == 136
+    assert classical_closed == 124
+    assert cameron_resolved is not None
+    assert len(sporadic_survivors) == 11
     return {
         "concrete_graphs": concrete,
         "srg_scan_v_le_2000": {
+            "mu_scan_upper_bound_analytic": max_v // 2 + 1,
             "total_feasible_mu_ge_2_M_neg": total_feasible,
-            "closed_by_GQ_Tn_Latin_Steiner": classical_closed,
-            "remaining_sporadic_count": len(sporadic_survivors),
-            "all_remaining_have_mu_eq_2": True,
-            "remaining_sporadic_tuples": sporadic_survivors,
+            "closed_by_unique_geometric_families": classical_closed,
+            "resolved_D2_mu3_ceiling_breaker": cameron_resolved,
+            "remaining_unclassified_count": len(sporadic_survivors),
+            "remaining_unclassified_tuples": sporadic_survivors,
         },
     }
 
@@ -939,7 +1009,7 @@ def run_suite3():
             "exact_kappa": str(ceil),
             "J_excited_min_f_xbig": str(f_xbig),
             "P_poly": f"x^2 - {b_lin}*x - {c_con}",
-            "D_squarefree_part": q * q * A_sz * A_sz + 2 * (q - 2) * A_sz + 1,
+            "D_nonsquare": q * q * A_sz * A_sz + 2 * (q - 2) * A_sz + 1,
             "orbit1_exact_mults": got_o1,
             "orbit2_exact_rational_mults": got_o2,
             "orbit2_P_exact_nullity": nul_P,
@@ -1094,7 +1164,7 @@ def run_suite4():
             "v": 2048, "D": 3, "k": 23, "a1": 0, "c2": 2,
             "min_distance": 7, "exact_kappa": "1/2048",
         },
-        "Binary_Golay_22_12_6_1024v": {
+        "Twice_Punctured_Binary_Golay_22_12_6_1024v": {
             "v": 1024, "D": 3, "k": 22, "a1": 0, "c2": 2,
             "min_distance": 6, "exact_kappa": "1/1024",
         },

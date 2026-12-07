@@ -116,11 +116,13 @@ theorem latin_square_weyl_high_n_saturation (g n : Int) (hg : g ≥ 2) (hn_lo : 
 -- ============================================================================
 theorem latin_square_parabola_low_n_saturation (g n : Int)
     (hg : g ≥ 2) (hn_lo : n ≥ g + 1) (hn_hi : n ≤ g * g - 3 * g + 2) :
+    let v := n * n
     let k := g * (n - 1)
     let lam := (n - 2) + (g - 1) * (g - 2)
     let mu := g * (g - 1)
-    2 * k * (mu - 2) + 4 * mu - lam * lam > 4 := by
-  dsimp only
+    2 * k * (mu - 2) + 4 * mu - lam * lam > 4 ∧
+    parabolaMarginNum v k lam mu > 0 := by
+  dsimp only [parabolaMarginNum]
   have hg4 : g ≥ 4 := by
     by_cases h2 : g = 2
     · subst h2; omega
@@ -136,7 +138,6 @@ theorem latin_square_parabola_low_n_saturation (g n : Int)
       (2 * (g * g * g) - 5 * (g * g) + 4 * g - 3) * (n - (g + 1)) +
       (g * g * g * g + 2 * (g * g * g) - 6 * (g * g) - 1) := by
     grind
-  rw [hlin]
   have hgg : g * g ≥ 4 * g := by
     have : (g - 4) * g ≥ 0 := mul_nonneg_of_nonneg (by omega) (by omega)
     have : (g - 4) * g = g * g - 4 * g := by grind
@@ -153,6 +154,29 @@ theorem latin_square_parabola_low_n_saturation (g n : Int)
   have hslope : 2 * (g * g * g) - 5 * (g * g) + 4 * g - 3 > 0 := by omega
   have hterm2 : (2 * (g * g * g) - 5 * (g * g) + 4 * g - 3) * (n - (g + 1)) ≥ 0 :=
     mul_nonneg_of_nonneg (by omega) (by omega)
+  have hgt4 :
+      2 * (g * (n - 1)) * (g * (g - 1) - 2) + 4 * (g * (g - 1)) -
+        ((n - 2) + (g - 1) * (g - 2)) * ((n - 2) + (g - 1) * (g - 2)) > 4 := by
+    rw [hlin]; omega
+  refine ⟨hgt4, ?_⟩
+  have hnn_gt_mu : n * n > g * (g - 1) := by
+    have h1 : (n - g) * (n + g) > 0 := mul_pos_of_pos_pos (by omega) (by omega)
+    have h2 : (n - g) * (n + g) = n * n - g * g := by grind
+    have h3 : g * (g - 1) = g * g - g := by grind
+    omega
+  have hvpos : n * n > 0 := mul_pos_of_pos_pos (by omega) (by omega)
+  have hdiff_pos :
+      2 * (g * (n - 1)) * (g * (g - 1) - 2) + 4 * (g * (g - 1)) -
+        ((n - 2) + (g - 1) * (g - 2)) * ((n - 2) + (g - 1) * (g - 2)) - 4 > 0 := by omega
+  have hmul :
+      n * n * (2 * (g * (n - 1)) * (g * (g - 1) - 2) + 4 * (g * (g - 1)) -
+        ((n - 2) + (g - 1) * (g - 2)) * ((n - 2) + (g - 1) * (g - 2)) - 4) > 0 :=
+    mul_pos_of_pos_pos hvpos hdiff_pos
+  have hre :
+      n * n * (2 * (g * (n - 1)) * (g * (g - 1) - 2) + 4 * (g * (g - 1)) -
+        ((n - 2) + (g - 1) * (g - 2)) * ((n - 2) + (g - 1) * (g - 2)) - 4) =
+      n * n * (2 * (g * (n - 1)) * (g * (g - 1) - 2) + 4 * (g * (g - 1)) -
+        ((n - 2) + (g - 1) * (g - 2)) * ((n - 2) + (g - 1) * (g - 2))) - 4 * (n * n) := by grind
   omega
 
 -- ============================================================================
@@ -206,13 +230,14 @@ theorem steiner_weyl_high_r_saturation (K r : Int) (hK : K ≥ 2) (hr_lo : r ≥
 -- ============================================================================
 -- THEOREM 8: Steiner S(2, K, V) — Concave Parabola Low-r Regime (K+1 <= r <= K^2-2K+1)
 -- ============================================================================
-theorem steiner_parabola_low_r_saturation (K r : Int)
-    (hK : K ≥ 2) (hr_lo : r ≥ K + 1) (hr_hi : r ≤ K * K - 2 * K + 1) :
+theorem steiner_parabola_low_r_saturation (K r v : Int)
+    (hK : K ≥ 2) (hr_lo : r ≥ K + 1) (hr_hi : r ≤ K * K - 2 * K + 1) (hv : v > K * K) :
     let k := K * (r - 1)
     let lam := (r - 2) + (K - 1) * (K - 1)
     let mu := K * K
-    2 * k * (mu - 2) + 4 * mu - lam * lam > 4 := by
-  dsimp only
+    2 * k * (mu - 2) + 4 * mu - lam * lam > 4 ∧
+    parabolaMarginNum v k lam mu > 0 := by
+  dsimp only [parabolaMarginNum]
   have hK3 : K ≥ 3 := by
     by_cases h2 : K = 2
     · subst h2; omega
@@ -226,7 +251,6 @@ theorem steiner_parabola_low_r_saturation (K r : Int)
       (2 * (K * K * K) - 3 * (K * K) + K) * (r - (K + 1)) +
       (K * K * K * K + 2 * (K * K * K) - K * K) := by
     grind
-  rw [hlin]
   have hKK : K * K ≥ 3 * K := by
     have : (K - 3) * K ≥ 0 := mul_nonneg_of_nonneg (by omega) (by omega)
     have : (K - 3) * K = K * K - 3 * K := by grind
@@ -243,6 +267,24 @@ theorem steiner_parabola_low_r_saturation (K r : Int)
   have hslope : 2 * (K * K * K) - 3 * (K * K) + K > 0 := by omega
   have hterm2 : (2 * (K * K * K) - 3 * (K * K) + K) * (r - (K + 1)) ≥ 0 :=
     mul_nonneg_of_nonneg (by omega) (by omega)
+  have hgt4 :
+      2 * (K * (r - 1)) * (K * K - 2) + 4 * (K * K) -
+        ((r - 2) + (K - 1) * (K - 1)) * ((r - 2) + (K - 1) * (K - 1)) > 4 := by
+    rw [hlin]; omega
+  refine ⟨hgt4, ?_⟩
+  have hvpos : v > 0 := by omega
+  have hdiff_pos :
+      2 * (K * (r - 1)) * (K * K - 2) + 4 * (K * K) -
+        ((r - 2) + (K - 1) * (K - 1)) * ((r - 2) + (K - 1) * (K - 1)) - 4 > 0 := by omega
+  have hmul :
+      v * (2 * (K * (r - 1)) * (K * K - 2) + 4 * (K * K) -
+        ((r - 2) + (K - 1) * (K - 1)) * ((r - 2) + (K - 1) * (K - 1)) - 4) > 0 :=
+    mul_pos_of_pos_pos hvpos hdiff_pos
+  have hre :
+      v * (2 * (K * (r - 1)) * (K * K - 2) + 4 * (K * K) -
+        ((r - 2) + (K - 1) * (K - 1)) * ((r - 2) + (K - 1) * (K - 1)) - 4) =
+      v * (2 * (K * (r - 1)) * (K * K - 2) + 4 * (K * K) -
+        ((r - 2) + (K - 1) * (K - 1)) * ((r - 2) + (K - 1) * (K - 1))) - 4 * v := by grind
   omega
 
 -- ============================================================================
@@ -568,5 +610,25 @@ theorem srg_mu_ge_2_necessary_breaking_bound (v k lam mu : Int)
       have h2 : (v - 5) * (8 - lam * lam) = v * (8 - lam * lam) - 5 * (8 - lam * lam) := by grind
       omega
     · omega
+
+-- ============================================================================
+-- THEOREM 21: First Diameter-2, c_2 = mu = 3 SRG Ceiling Breaker — Cameron Graph srg(231, 30, 9, 3)
+-- ============================================================================
+theorem cameron_graph_231_d2_mu3_ceiling_breaker :
+    -- Cameron graph: srg(231, 30, 9, 3) (M_22 / S(3,6,22) disjoint pairs), D = 2, c_2 = mu = 3
+    -- Local spectrum N(w): {9 (x1), 5 (x5), -1 (x19), -3 (x5)}
+    -- 1. Negative parabola margin M < 0:
+    parabolaMarginNum 231 30 9 3 = -2091 ∧
+    -- 2. Strict ceiling breaking at x = 5 (mult 5): 4*3*231*(f(5) - (9/4 + 1/231)) = -1860 < 0
+    --    giving f(5) = 19/12 < 9/4 + 1/231 = 2083/924 (deficit -155/231)!
+    bsmDiffNum 231 30 9 3 5 = -1860 ∧
+    ((4 : Int) * 5 * (5 - 9) + 2 * 30 * (3 - 2) + 3 * (9 + 4) = 19) ∧
+    (19 * 77 - 2083 = -620) ∧
+    -- 3. Other local eigenvalues x = -1 (x19) and x = -3 (x5) strictly exceed the ceiling:
+    bsmDiffNum 231 30 9 3 (-1) = 25860 ∧
+    bsmDiffNum 231 30 9 3 (-3) = 49884 ∧
+    -- 4. Pseudo-GQ Higman violation: s = 10 > 2^2 = 4 for (231,30,9,3) and s = 21 > 3^2 = 9 for (1408,84,20,4)
+    (10 > 2 * 2 ∧ 21 > 3 * 3) := by
+  decide
 
 end DrgCeilingBreakersTwistedGrassmann
