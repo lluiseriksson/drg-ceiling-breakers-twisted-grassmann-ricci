@@ -1,0 +1,33 @@
+name: Dual Verification CI (Lean 4.36.0 + Zero-Float Exact Q Verifier)
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Lean 4.36.0 via elan
+        run: |
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.36.0
+          echo "$HOME/.elan/bin" >> $GITHUB_PATH
+
+      - name: Verify Standalone Lean 4.36.0 Module (-DwarningAsError=true)
+        run: |
+          lean --version
+          lean -DwarningAsError=true lean/DrgCeilingBreakersTwistedGrassmann.lean
+
+      - name: Setup Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Run AST-Audited Zero-Float Exact Q Verifier (6 Suites)
+        run: |
+          python3 verify/verify_zero_float.py
+          git diff --exit-code verify/c22_exact_certificate.json

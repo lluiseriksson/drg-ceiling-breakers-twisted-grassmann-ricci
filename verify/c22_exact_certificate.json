@@ -1,0 +1,506 @@
+{
+  "arr_id": "ARR-2026-7P63PBWP1H9E5S2S",
+  "ast_audit": "ZERO_FLOAT_AST_CLEAN",
+  "master_sha256": "b66eb4a1f78e7752e71d36814404e910846eee1621f92f4f763d78ef82adc934",
+  "suite1_locally_petersen_ceiling_breakers": {
+    "Conway_Smith_63v": {
+      "a1": 3,
+      "breaks_ceiling": true,
+      "c2": 2,
+      "cartan_schur_exact_match": true,
+      "ceiling": "193/252",
+      "deficit": "-1/63",
+      "diameter": 4,
+      "exact_kappa": "3/4",
+      "inertia_at_ceiling": [
+        4,
+        5,
+        1
+      ],
+      "inertia_at_kappa": [
+        5,
+        0,
+        5
+      ],
+      "k": 10,
+      "v": 63
+    },
+    "Hall_Doro_65v": {
+      "a1": 3,
+      "breaks_ceiling": true,
+      "c2": 2,
+      "cartan_schur_exact_match": true,
+      "ceiling": "199/260",
+      "deficit": "-1/65",
+      "diameter": 3,
+      "exact_kappa": "3/4",
+      "inertia_at_ceiling": [
+        4,
+        5,
+        1
+      ],
+      "inertia_at_kappa": [
+        5,
+        0,
+        5
+      ],
+      "k": 10,
+      "v": 65
+    },
+    "T7_complement_21v": {
+      "a1": 3,
+      "breaks_ceiling": false,
+      "c2": 6,
+      "cartan_schur_exact_match": true,
+      "ceiling": "67/84",
+      "deficit": "0",
+      "diameter": 2,
+      "exact_kappa": "67/84",
+      "inertia_at_ceiling": [
+        9,
+        0,
+        1
+      ],
+      "inertia_at_kappa": [
+        9,
+        0,
+        1
+      ],
+      "k": 10,
+      "v": 21
+    }
+  },
+  "suite2_latin_steiner_srg_scan": {
+    "concrete_graphs": {
+      "L_3_5": {
+        "cartan_schur_exact_match": true,
+        "exact_kappa": "129/100",
+        "inertia_at_ceiling": [
+          11,
+          0,
+          1
+        ],
+        "k": 12,
+        "lam": 5,
+        "mu": 6,
+        "parabola_margin": "2351/600",
+        "v": 25
+      },
+      "L_3_7": {
+        "cartan_schur_exact_match": true,
+        "exact_kappa": "347/196",
+        "inertia_at_ceiling": [
+          17,
+          0,
+          1
+        ],
+        "k": 18,
+        "lam": 7,
+        "mu": 6,
+        "parabola_margin": "5807/1176",
+        "v": 49
+      },
+      "L_4_5": {
+        "cartan_schur_exact_match": true,
+        "exact_kappa": "229/100",
+        "inertia_at_ceiling": [
+          15,
+          0,
+          1
+        ],
+        "k": 16,
+        "lam": 9,
+        "mu": 12,
+        "parabola_margin": "7127/1200",
+        "v": 25
+      },
+      "Steiner_S_2_3_13": {
+        "cartan_schur_exact_match": true,
+        "exact_kappa": "53/26",
+        "inertia_at_ceiling": [
+          14,
+          0,
+          1
+        ],
+        "k": 15,
+        "lam": 8,
+        "mu": 9,
+        "parabola_margin": "587/117",
+        "v": 26
+      },
+      "Steiner_S_2_3_15_PG32": {
+        "cartan_schur_exact_match": true,
+        "exact_kappa": "319/140",
+        "inertia_at_ceiling": [
+          17,
+          0,
+          1
+        ],
+        "k": 18,
+        "lam": 9,
+        "mu": 9,
+        "parabola_margin": "801/140",
+        "v": 35
+      }
+    },
+    "srg_scan_v_le_2000": {
+      "all_remaining_have_mu_eq_2": true,
+      "closed_by_GQ_Tn_Latin_Steiner": 126,
+      "remaining_sporadic_count": 10,
+      "remaining_sporadic_tuples": [
+        {
+          "k": 14,
+          "lam": 3,
+          "mu": 2,
+          "v": 85
+        },
+        {
+          "k": 26,
+          "lam": 4,
+          "mu": 2,
+          "v": 300
+        },
+        {
+          "k": 35,
+          "lam": 10,
+          "mu": 2,
+          "v": 456
+        },
+        {
+          "k": 37,
+          "lam": 4,
+          "mu": 2,
+          "v": 630
+        },
+        {
+          "k": 42,
+          "lam": 8,
+          "mu": 2,
+          "v": 736
+        },
+        {
+          "k": 46,
+          "lam": 9,
+          "mu": 2,
+          "v": 875
+        },
+        {
+          "k": 50,
+          "lam": 4,
+          "mu": 2,
+          "v": 1176
+        },
+        {
+          "k": 58,
+          "lam": 3,
+          "mu": 2,
+          "v": 1625
+        },
+        {
+          "k": 67,
+          "lam": 10,
+          "mu": 2,
+          "v": 1944
+        },
+        {
+          "k": 70,
+          "lam": 15,
+          "mu": 2,
+          "v": 1961
+        }
+      ],
+      "total_feasible_mu_ge_2_M_neg": 136
+    }
+  },
+  "suite3_twisted_grassmann_all_qe": {
+    "Jtilde_2_5_2": {
+      "D_squarefree_part": 37,
+      "J_excited_min_f_xbig": "57/4",
+      "P_poly": "x^2 - 8*x - 21",
+      "a1": 17,
+      "c2": 9,
+      "choi_dim": 3723875,
+      "e": 2,
+      "exact_kappa": "2639/620",
+      "k": 42,
+      "orbit1_exact_mults": {
+        "-1": 7,
+        "-3": 20,
+        "11": 1,
+        "17": 1,
+        "3": 13
+      },
+      "orbit2_P_exact_nullity": 4,
+      "orbit2_exact_rational_mults": {
+        "-1": 19,
+        "-3": 12,
+        "17": 1,
+        "3": 4,
+        "5": 2
+      },
+      "orbit2_inertia_at_ceiling": [
+        41,
+        0,
+        1
+      ],
+      "orbit2_inertia_at_f_xbig": [
+        39,
+        3,
+        0
+      ],
+      "q": 2,
+      "v": 155
+    },
+    "Jtilde_2_7_3": {
+      "D_squarefree_part": 197,
+      "J_excited_min_f_xbig": "611/12",
+      "P_poly": "x^2 - 24*x - 53",
+      "a1": 41,
+      "c2": 9,
+      "choi_dim": 1647631204731,
+      "e": 3,
+      "exact_kappa": "484255/47244",
+      "k": 210,
+      "orbit1_exact_mults": {
+        "-1": 45,
+        "-3": 132,
+        "11": 29,
+        "27": 3,
+        "41": 1
+      },
+      "orbit2_P_exact_nullity": 12,
+      "orbit2_exact_rational_mults": {
+        "-1": 99,
+        "-3": 84,
+        "11": 8,
+        "13": 6,
+        "41": 1
+      },
+      "orbit2_inertia_at_ceiling": [
+        209,
+        0,
+        1
+      ],
+      "orbit2_inertia_at_f_xbig": [
+        203,
+        7,
+        0
+      ],
+      "q": 2,
+      "v": 11811
+    },
+    "Jtilde_3_5_2": {
+      "D_squarefree_part": 153,
+      "J_excited_min_f_xbig": "219/4",
+      "P_poly": "x^2 - 31*x - 104",
+      "a1": 47,
+      "c2": 16,
+      "choi_dim": 1771561000,
+      "e": 2,
+      "exact_kappa": "28437/2420",
+      "k": 156,
+      "orbit1_exact_mults": {
+        "-1": 26,
+        "-4": 90,
+        "35": 1,
+        "47": 1,
+        "8": 38
+      },
+      "orbit2_P_exact_nullity": 6,
+      "orbit2_exact_rational_mults": {
+        "-1": 101,
+        "-4": 36,
+        "11": 3,
+        "47": 1,
+        "8": 9
+      },
+      "orbit2_inertia_at_ceiling": [
+        155,
+        0,
+        1
+      ],
+      "orbit2_inertia_at_f_xbig": [
+        152,
+        4,
+        0
+      ],
+      "q": 3,
+      "v": 1210
+    }
+  },
+  "suite4_golay_coset_drgs": {
+    "Binary_Golay_22_12_6_1024v": {
+      "D": 3,
+      "a1": 0,
+      "c2": 2,
+      "exact_kappa": "1/1024",
+      "k": 22,
+      "min_distance": 6,
+      "v": 1024
+    },
+    "Binary_Golay_23_12_7_2048v": {
+      "D": 3,
+      "a1": 0,
+      "c2": 2,
+      "exact_kappa": "1/2048",
+      "k": 23,
+      "min_distance": 7,
+      "v": 2048
+    },
+    "Binary_Golay_24_12_8_4096v": {
+      "D": 4,
+      "a1": 0,
+      "c2": 2,
+      "exact_kappa": "1/4096",
+      "k": 24,
+      "k2_exact": 276,
+      "v": 4096,
+      "weight_enumerator": {
+        "0": 1,
+        "12": 2576,
+        "16": 759,
+        "24": 1,
+        "8": 759
+      }
+    },
+    "Extended_Ternary_Golay_12_6_6_729v": {
+      "D": 3,
+      "a1": 1,
+      "c2": 2,
+      "exact_kappa": "733/2916",
+      "k": 24,
+      "k2_exact": 264,
+      "v": 729,
+      "weight_enumerator": {
+        "0": 1,
+        "12": 24,
+        "6": 264,
+        "9": 440
+      }
+    },
+    "Perfect_Ternary_Golay_11_6_5_243v": {
+      "D": 2,
+      "a1": 1,
+      "c2": 2,
+      "exact_kappa": "247/972",
+      "k": 22,
+      "v": 243,
+      "weight_enumerator": {
+        "0": 1,
+        "11": 24,
+        "5": 132,
+        "6": 132,
+        "8": 330,
+        "9": 110
+      }
+    }
+  },
+  "suite5_sporadic_drgs": {
+    "concrete_cartan_verified": {
+      "Coxeter_28v": {
+        "a1": 0,
+        "c2": 1,
+        "cartan_schur_exact_match": true,
+        "diameter": 4,
+        "exact_kappa": "-1/2",
+        "inertia_at_kappa": [
+          1,
+          0,
+          2
+        ],
+        "k": 3,
+        "v": 28
+      },
+      "Sylvester_36v": {
+        "a1": 0,
+        "c2": 1,
+        "cartan_schur_exact_match": true,
+        "diameter": 3,
+        "exact_kappa": "-3/2",
+        "inertia_at_kappa": [
+          1,
+          0,
+          4
+        ],
+        "k": 5,
+        "v": 36
+      },
+      "Wells_32v": {
+        "a1": 0,
+        "c2": 1,
+        "cartan_schur_exact_match": true,
+        "diameter": 4,
+        "exact_kappa": "-3/2",
+        "inertia_at_kappa": [
+          1,
+          0,
+          4
+        ],
+        "k": 5,
+        "v": 32
+      }
+    },
+    "sporadic_parameter_table": {
+      "Biggs_Smith_102v": {
+        "D": 7,
+        "a1": 0,
+        "c2": 1,
+        "choi_dim": 1061208,
+        "exact_kappa": "-1/2",
+        "k": 3,
+        "mechanism": "c2=1_law",
+        "v": 102
+      },
+      "Foster_90v": {
+        "D": 8,
+        "a1": 0,
+        "c2": 1,
+        "choi_dim": 729000,
+        "exact_kappa": "-1/2",
+        "k": 3,
+        "mechanism": "c2=1_law",
+        "v": 90
+      },
+      "Livingstone_J1_266v": {
+        "D": 4,
+        "a1": 0,
+        "c2": 1,
+        "choi_dim": 18821096,
+        "exact_kappa": "-9/2",
+        "k": 11,
+        "mechanism": "c2=1_law",
+        "v": 266
+      },
+      "Perkel_57v": {
+        "D": 3,
+        "a1": 0,
+        "c2": 1,
+        "choi_dim": 185193,
+        "exact_kappa": "-2",
+        "k": 6,
+        "mechanism": "c2=1_law",
+        "v": 57
+      },
+      "Witt_M22_330v": {
+        "D": 4,
+        "a1": 0,
+        "c2": 1,
+        "choi_dim": 35937000,
+        "exact_kappa": "-5/2",
+        "k": 7,
+        "mechanism": "c2=1_law",
+        "v": 330
+      },
+      "Witt_M24_NearHex_759v": {
+        "D": 3,
+        "a1": 1,
+        "c2": 3,
+        "choi_dim": 437245479,
+        "exact_kappa": "763/3036",
+        "k": 30,
+        "mechanism": "parabola_M_gt_0",
+        "v": 759
+      }
+    }
+  }
+}

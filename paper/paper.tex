@@ -1,0 +1,337 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=2.2cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,array,multirow}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage[colorlinks=true,linkcolor=blue!60!black,citecolor=blue!60!black,urlcolor=blue!60!black]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\kcb}{\kappa_{\mathrm{BE}}^{\mathrm{cb}}}
+\newcommand{\Lgen}{\mathcal{L}}
+\newcommand{\spec}{\operatorname{spec}}
+\newcommand{\qbin}[2]{\genfrac{[}{]}{0pt}{}{#1}{#2}_q}
+
+\title{\textbf{Breaking and Closing the Quantum Ricci Triangle Ceiling on Distance-Regular Graphs: The First $c_2 = 2$ Counterexamples, All-Parameter Galois Separation of Twisted Grassmann Graphs, Complete Latin-Square and Steiner Closure, and Sporadic/Golay-Code Classification}}
+
+\author{Lluis Eriksson\\
+\small Independent Researcher, \"Ostersund, Sweden\\
+\small \texttt{editor@airr.science}}
+
+\date{December 7, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We resolve three open problems left by the strongly regular and arbitrary-diameter distance-regular graph (DRG) Quantum Ricci Master Equation \cite{ErikssonC20,ErikssonC21}. On any connected non-complete $(k, a_1, c_2)$-locally uniform graph ($c_2 \ge 1, v \ge 4, 2 \le k < v - 1$), the complete Bakry--\'Emery Ricci curvature $\kcb(\Lgen_G)$ of the canonical diagonal-basis Davies semigroup is governed by the local-neighborhood parabola $f(x) = \frac{x(x - a_1)}{c_2} + \frac{2k + a_1}{4} - \frac{k}{c_2} + 1$ evaluated on $\spec(A_{N(w)}|_{\mathbf{1}^\perp})$, with universal constant-mode triangle ceiling $\frac{a_1}{4} + \frac{1}{v}$. We establish four exact, machine-verified theorems:
+\begin{enumerate}[leftmargin=1.5em,itemsep=1pt]
+\item \textbf{First $c_2 \ge 2$ Ceiling Breakers and Complete Locally Petersen Dichotomy (Theorem~\ref{thm:petersen}):} At $c_2 = 2$, a $(k, a_1, 2)$-locally uniform graph strictly breaks the triangle ceiling if and only if $A_{N(w)}|_{\mathbf{1}^\perp}$ admits an eigenvalue $x$ with $x(a_1 - x) > 2(1 - \frac{1}{v})$. Across all three connected locally Petersen graphs classified by Hall~(1980) \cite{Hall1980} ($N(w) \cong \mathrm{Petersen}$, $a_1 = 3$, $x = 1\,(\times 5)$), both $c_2 = 2$ DRGs---the $63$-vertex Conway--Smith graph ($D = 4$, unique $\F_3$-cocycle in $H^1(\mathrm{KG}(7,2)_{\mathrm{tri}}, \F_3)$) and the $65$-vertex Hall--Doro graph ($D = 3$, $\mathrm{PSL}_2(25)$-orbit of $\mathrm{PG}(1,5)$ sublines)---\emph{strictly break the triangle ceiling} at exact $\kcb = \frac{3}{4} < \frac{3}{4} + \frac{1}{v}$ (deficits $-\frac{1}{63}$ and $-\frac{1}{65}$), while $\overline{T(7)} = \mathrm{KG}(7, 2)$ ($c_2 = 6$) saturates at $\frac{67}{84}$. This resolves Open Problem~3 of \cite{ErikssonC21} in the negative for $D \ge 3$.
+\item \textbf{Complete Latin-Square and Steiner Closure and $\mu \ge 2$ SRG Audit (Theorem~\ref{thm:latin_steiner}):} Although Latin square graphs $L_g(n)$ ($g \ge 2, n \ge g + 1$) and Steiner $2$-design block graphs $S(2, K, V)$ ($K \ge 2, r = \frac{V-1}{K-1} \ge K + 1$) have negative parabola margin $\mathcal{M} < 0$ at large $n, r$, clique decomposition combined with Weyl's spectral bound and concave parabola endpoint closure proves \emph{unconditional ceiling saturation} $\kcb = \frac{\lambda}{4} + \frac{1}{v}$ for \emph{all} parameters. An exact integer feasibility scan of all $\mu \ge 2, \mathcal{M} < 0$ strongly regular graphs up to $v \le 2000$ closes $126$ of $136$ feasible parameter tuples via $GQ(s,t)$, $T(n)$, $L_g(n)$, and $S(2,K,V)$, leaving only $10$ sporadic parameter tuples---every one having $\mu = 2$ and $\lambda \ge 3$ (smallest: the open $\mathrm{srg}(85, 14, 3, 2)$).
+\item \textbf{All-Parameter Spectral Diagonalization and Galois Separation of Twisted Grassmann Graphs (Theorem~\ref{thm:twisted_all}):} Resolving Open Problem~1 of \cite{ErikssonC21}, we constructively diagonalize $A_{N(w)}$ on \emph{both} vertex orbits of van Dam--Koolen's non-vertex-transitive twisted Grassmann graph $\widetilde{J}_q(2e + 1, e)$ \cite{vanDamKoolen2005} for \emph{all} $e \ge 2$ and \emph{all} prime powers $q \ge 2$ ($A := [e]_q$, $B := [e+1]_q$, $C := [e-1]_q$). Orbit~$1$ ($U_0 \subset H$) decomposes via the affine point--line incidence matrix of $\mathrm{AG}(e+1, q)$ into the same $5$ rational levels as $J_q(2e+1, e)$ with shifted multiplicities. Orbit~$2$ ($W_0 \not\subset H$) decomposes $T_{2b2} \cong \mathrm{blowup}_q(K_{qA} \square K_A)$ coupled to $T_1 \cup T_{2b1} \cong K_{qA}$, producing the universal $2 \times 2$ block $M_L$ with characteristic polynomial $P_{q,e}(x) = x^2 - (q^2 A - q - 2)x - (q^3 A - q - 1)$ (multiplicity $A - 1$) and discriminant $\Delta(q, e) = q^2(q^2 A^2 + 2(q - 2)A + 1)$. A two-line Diophantine square-sandwich $(qA)^2 < q^2 A^2 + 2(q-2)A + 1 < (qA+1)^2$ proves $\Q$-irreducibility, unconditional global ceiling saturation $\kcb = \frac{a_1}{4} + \qbin{2e+1}{e}^{-1}$, and strict irrational Galois separation $f(x_+(q, e)) < \lambda_1^{\min}(J_q(2e+1, e))$ for \emph{every} $(q, e)$.
+\item \textbf{Golay-Code Coset DRGs and Sporadic Arbitrary-Diameter Classification (Theorem~\ref{thm:golay_sporadic}):} Resolving Open Problem~2 of \cite{ErikssonC21}, we determine exact curvatures for all five binary and ternary Golay-code coset DRGs ($[24,12,8]$ at $\frac{1}{4096}$, $[23,12,7]$ at $\frac{1}{2048}$, $[22,12,6]$ at $\frac{1}{1024}$, extended ternary $[12,6,6]$ at $\frac{733}{2916}$, perfect ternary $[11,6,5]$ at $\frac{247}{972}$---the ternary codes carrying $a_1 = 1$ from $\{0, \pm e_i\}$ triangles), the Witt $M_{24}$ near hexagon ($759$v: $\frac{763}{3036}$), Witt $M_{22}$ ($330$v: $-\frac{5}{2}$), Livingstone $J_1$ ($266$v: $-\frac{9}{2}$), and Coxeter, Wells, Sylvester, Perkel, Foster, and Biggs--Smith.
+\end{enumerate}
+All $20$ all-parameter algebraic theorems are formalized in standalone zero-Mathlib Lean~4.36.0 (\texttt{-DwarningAsError=true}, zero \texttt{sorry}) paired with an AST-audited zero-float exact $\Q$ suite ($6$ suites including direct Cartan Schur reductions, exact Bareiss nullities up to $11{,}811$-vertex $\widetilde{J}_2(7, 3)$ at $d_{\mathrm{Choi}} = 1.65 \times 10^{12}$, and exhaustive Golay weight enumerations).
+\end{abstract}
+
+\section{Introduction and Background}\label{sec:intro}
+
+On a connected finite graph $G = (V, E)$ with $v = |V|$ vertices, the canonical diagonal-basis Davies quantum Markov semigroup $\Lgen_G$ acts on $M_v(\mathbb{C})$ with complete Bakry--\'Emery Ricci curvature $\kcb(\Lgen_G)$ \cite{BakryEmery1985,CarlenMaas2017,LiJungeRouze2022}. By the nonlocal Quantum Bochner--Sherman--Morrison (BSM) theorem \cite{ErikssonC18} and its arbitrary-diameter DRG collapse \cite{ErikssonC20,ErikssonC21}, whenever $G$ is connected, non-complete, and $(k, a_1, c_2)$-locally uniform ($c_2 \ge 1, v \ge 4, 2 \le k < v - 1$)---covering every strongly regular graph (SRG) and every distance-regular graph (DRG) of arbitrary diameter $D \ge 2$ \cite{BCN1989}---the $k \times k$ BSM matrix at every vertex $w \in V$ reduces identically with zero $\Gamma_{\ge 3}(w)$ Schur leakage to
+\begin{equation}\label{eq:master}
+  M^{(w)}(G) = \frac{1}{c_2}\bigl(A^2 - a_1 A\bigr) + \Bigl(\frac{2k + a_1}{4} - \frac{k}{c_2} + 1\Bigr) I_k - \Bigl(\frac{1}{2} - \frac{1}{c_2} + \frac{v - 1}{vk}\Bigr) J_k,
+\end{equation}
+where $A := A_{N(w)}$ is the $a_1$-regular adjacency matrix of the local neighborhood $N(w)$. The constant vector $\mathbf{1}_k$ is always an eigenvector with eigenvalue $\lambda_0 = \frac{a_1}{4} + \frac{1}{v}$ (the universal nonlocal triangle ceiling), while every orthogonal mode $x \in \spec(A|_{\mathbf{1}^\perp})$ maps to the scalar parabola value
+\begin{equation}\label{eq:parabola}
+  f(x) := \frac{x(x - a_1)}{c_2} + \frac{2k + a_1}{4} - \frac{k}{c_2} + 1,
+\end{equation}
+so that $\kcb(\Lgen_G) = \min_{w \in V} \min\bigl(\{\frac{a_1}{4} + \frac{1}{v}\} \cup f(\spec(A_{N(w)}|_{\mathbf{1}^\perp}))\bigr)$. Completing the square yields the $N(w)$-independent parabola margin
+\begin{equation}\label{eq:margin}
+  \mathcal{M} := \min_{x \in \R} f(x) - \Bigl(\frac{a_1}{4} + \frac{1}{v}\Bigr) = \frac{2k(c_2 - 2) + 4c_2 - a_1^2}{4 c_2} - \frac{1}{v}.
+\end{equation}
+Whenever $\mathcal{M} > 0$, ceiling saturation $\kcb(\Lgen_G) = \frac{a_1}{4} + \frac{1}{v}$ is automatic.
+
+Cycles~20--21 \cite{ErikssonC20,ErikssonC21} established that every $c_2 = 1$ DRG strictly breaks the ceiling at $\kcb = 1 - \frac{2k - a_1}{4}$, whereas every classical Bannai--Ito family, every $c_2 \ge 2$ triangle-free DRG, and every $c_2 \ge 2$ Taylor graph saturates the ceiling. Three concrete open problems remained:
+\begin{enumerate}[leftmargin=1.5em,itemsep=1pt]
+\item \emph{Ceiling breakers with $c_2 \ge 2$:} Does \emph{any} SRG or DRG with $c_2 \ge 2$ strictly break the universal triangle ceiling $\frac{a_1}{4} + \frac{1}{v}$?
+\item \emph{All-parameter twisted Grassmann graphs:} Does the two-orbit irrational BSM separation discovered on $155$-vertex $\widetilde{J}_2(5, 2)$ extend analytically to the entire infinite family $\widetilde{J}_q(2e + 1, e)$ ($e \ge 2$, prime power $q \ge 2$)?
+\item \emph{Sporadic and coding-theoretic DRGs:} What are the exact curvatures of the binary and ternary Golay coset graphs and the sporadic arbitrary-diameter DRGs in Brouwer--Cohen--Neumaier \cite{BCN1989}?
+\end{enumerate}
+The present paper resolves all three problems in full.
+
+\section{First $c_2 = 2$ Ceiling Breakers and Locally Petersen Dichotomy}\label{sec:petersen}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{fig1_c2_ceiling_breakers_and_srg_audit.pdf}
+\caption{\textbf{(a)} Exact $c_2 = 2$ master parabola $f(x) = \frac{x(x - 3)}{2} + \frac{7}{4}$ for locally Petersen graphs ($a_1 = 3$): the multiplicity-$5$ local eigenvalue $x = 1$ falls strictly inside the breaking zone below $\frac{3}{4} + \frac{1}{v}$, proving $\kcb = \frac{3}{4}$ on both Conway--Smith ($63$v, $D = 4$) and Hall ($65$v, $D = 3$), whereas $\overline{T(7)}$ ($c_2 = 6$) saturates at $\frac{67}{84}$. \textbf{(b)} Exhaustive integer feasibility scan of all $\mu \ge 2, \mathcal{M} < 0$ SRGs up to $v \le 2000$: $126$ of $136$ feasible tuples are unconditionally closed by $GQ(s,t)$, $T(n)$, Latin square $L_g(n)$, and Steiner $S(2,K,V)$ graphs, leaving exactly $10$ unclassified sporadic candidates---all with $\mu = 2$ and $\lambda \ge 3$.}
+\label{fig:breakers_srg}
+\end{figure}
+
+At $c_2 = 2$, the term $\frac{k}{2} - \frac{k}{c_2}$ in \eqref{eq:parabola} vanishes identically, making the ceiling-breaking condition independent of $k$.
+
+\begin{theorem}[Sharp $c_2 = 2$ Breaking Criterion and Complete Locally Petersen Dichotomy]\label{thm:petersen}
+\leavevmode
+\begin{enumerate}[leftmargin=1.5em,itemsep=2pt]
+\item \emph{Necessary and Sufficient Criterion at $c_2 = 2$:} A connected non-complete $(k, a_1, 2)$-locally uniform graph $G$ strictly breaks the triangle ceiling $\frac{a_1}{4} + \frac{1}{v}$ if and only if some local neighborhood $N(w)$ possesses an eigenvalue $x \in \spec(A_{N(w)}|_{\mathbf{1}^\perp})$ satisfying
+\begin{equation}\label{eq:c2_break}
+  x(a_1 - x) > 2\Bigl(1 - \frac{1}{v}\Bigr).
+\end{equation}
+In particular, if $a_1 \ge 3$ and $1 \in \spec(A_{N(w)}|_{\mathbf{1}^\perp})$, then $1(a_1 - 1) \ge 2 > 2(1 - \frac{1}{v})$ breaks the ceiling for \emph{every} $v$.
+\item \emph{Complete Classification of Connected Locally Petersen Graphs (Hall~1980 \cite{Hall1980}):} By Hall's theorem, there are precisely three connected graphs in which every local neighborhood $N(w)$ is isomorphic to the Petersen graph ($\spec(A|_{\mathbf{1}^\perp}) = \{1\,(\times 5),\, -2\,(\times 4)\}$, $k = 10, a_1 = 3$). All three are distance-regular, and their complete Bakry--\'Emery curvatures split sharply into two $c_2 = 2$ ceiling breakers and one $c_2 = 6$ saturator:
+\begin{itemize}[leftmargin=1.5em,itemsep=1pt]
+\item \textbf{Conway--Smith Graph ($v = 63, D = 4$, $(k, a_1, c_2) = (10, 3, 2)$):} The unique antipodal $3$-cover of $\mathrm{KG}(7, 2)$ determined by the $1$-dimensional cohomology $H^1(\mathrm{KG}(7,2)_{\mathrm{tri}}, \F_3) \cong \F_3$ \emph{strictly breaks the triangle ceiling}:
+\[
+  \kcb(\Lgen_{\mathrm{CS}_{63}}) = f(1) = \frac{3}{4} \;<\; \frac{3}{4} + \frac{1}{63} = \frac{193}{252} \qquad \Bigl(\text{deficit } -\frac{1}{63},\ \text{mult.\ } 5\Bigr).
+\]
+\item \textbf{Hall--Doro Graph ($v = 65, D = 3$, $(k, a_1, c_2) = (10, 3, 2)$):} The disjointness graph on the $65$-element $\mathrm{PSL}_2(25)$-orbit of $\mathrm{PG}(1, 5)$ Baer sublines in $\mathrm{PG}(1, 25)$ \emph{strictly breaks the triangle ceiling}:
+\[
+  \kcb(\Lgen_{\mathrm{Hall}_{65}}) = f(1) = \frac{3}{4} \;<\; \frac{3}{4} + \frac{1}{65} = \frac{199}{260} \qquad \Bigl(\text{deficit } -\frac{1}{65},\ \text{mult.\ } 5\Bigr).
+\]
+\item \textbf{Triangular Complement $\overline{T(7)} = \mathrm{KG}(7, 2)$ ($v = 21, D = 2$, $(k, a_1, c_2) = (10, 3, 6)$):} Satisfies $\mathcal{M} = \frac{1971}{504} > 0$ and \emph{saturates the ceiling} at $\kcb(\Lgen_{\overline{T(7)}}) = \frac{3}{4} + \frac{1}{21} = \frac{67}{84}$ (excited levels $f(1) = \frac{19}{4}$ and $f(-2) = \frac{27}{4}$).
+\end{itemize}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Clearing $4 c_2 v = 8v$ in $f(x) - (\frac{a_1}{4} + \frac{1}{v})$ at $c_2 = 2$ gives $8v(f(x) - \frac{a_1}{4} - \frac{1}{v}) = 4(v(2 - x(a_1 - x)) - 2)$ (Lean Theorem~1), proving \eqref{eq:c2_break}. For Hall's three graphs, $N(w) \cong \mathrm{Petersen}$ has $a_1 = 3$ and nontrivial eigenvalues $1\,(\times 5), -2\,(\times 4)$. Evaluating $f(x) = \frac{x(x-3)}{2} + \frac{7}{4}$ at $c_2 = 2$ gives $f(1) = \frac{3}{4}$ and $f(-2) = \frac{27}{4}$, yielding cleared numerators $-8 < 0$ on both $\mathrm{CS}_{63}$ and $\mathrm{Hall}_{65}$, while at $c_2 = 6$ on $\overline{T(7)}$ the parabola margin numerator is $1971 > 0$ (Lean Theorem~2). Python Suite~1 explicitly constructs all three graphs ($21$v, $63$v, $65$v), verifies global $(k, a_1, c_2)$ constancy and diameters across all vertices, matches $M^{(0)}(G)$ entry-for-entry against the direct operator-level Cartan $\Gamma_1/\Gamma_2$ Schur reduction over $\Q$, and certifies exact Sylvester $LDL^T$ inertias $(4, 5, 1)$ at the ceiling and $(5, 0, 5)$ at $\frac{3}{4}$ on both $\mathrm{CS}_{63}$ and $\mathrm{Hall}_{65}$.
+\end{proof}
+
+\section{Complete Closure of Latin Square and Steiner SRGs and the $\mu \ge 2$ Feasibility Audit}\label{sec:latin_steiner}
+
+Does any \emph{diameter-$2$} strongly regular graph with $\mu \ge 2$ also break the triangle ceiling? The parabola margin $\mathcal{M}$ in \eqref{eq:margin} is negative at large $v$ on two huge classical SRG families: Latin square (orthogonal array) graphs $L_g(n)$ and Steiner $2$-design block graphs $S(2, K, V)$. We prove that both families nevertheless \emph{unconditionally saturate} the triangle ceiling for every valid parameter pair.
+
+\begin{theorem}[Unconditional Closure of All Latin Square $L_g(n)$ and Steiner $S(2, K, V)$ Graphs]\label{thm:latin_steiner}
+\leavevmode
+\begin{enumerate}[leftmargin=1.5em,itemsep=2pt]
+\item \emph{All Latin Square Graphs $L_g(n)$ ($g \ge 2, n \ge g + 1$):} Every orthogonal-array graph $L_g(n)$ ($\mathrm{srg}(n^2, g(n - 1), n - 2 + (g - 1)(g - 2), g(g - 1))$) unconditionally satisfies
+\[
+  \kcb(\Lgen_{L_g(n)}) = \frac{n - 2 + (g - 1)(g - 2)}{4} + \frac{1}{n^2}.
+\]
+\item \emph{All Steiner $2$-Design Block Graphs $S(2, K, V)$ ($K \ge 2, r := \frac{V - 1}{K - 1} \ge K + 1$):} Every block-intersection graph of a Steiner $2$-design $S(2, K, V)$ ($\mathrm{srg}(\frac{Vr}{K}, K(r - 1), r - 2 + (K - 1)^2, K^2)$) unconditionally satisfies
+\[
+  \kcb(\Lgen_{S(2, K, V)}) = \frac{r - 2 + (K - 1)^2}{4} + \frac{K}{Vr}.
+\]
+\item \emph{Exhaustive $\mu \ge 2$ SRG Feasibility Audit ($v \le 2000$):} Every SRG with $\mu \ge 2$ and $\lambda \le 2$ satisfies $\mathcal{M} > 0$ unconditionally; breaking at $\mu = 2$ requires $\lambda \ge 3$. Among all $136$ feasible SRG parameter tuples with $v \le 2000$, $\mu \ge 2$, and $\mathcal{M} < 0$ (passing integrality, Krein, and absolute bounds), $126$ are unconditionally closed by $GQ(s,t)$, $T(n)$, $L_g(n)$, and $S(2, K, V)$. The sole $10$ remaining sporadic tuples all have $\mu = 2$:
+\[
+  (85,14,3,2),\ (300,26,4,2),\ (456,35,10,2),\ (630,37,4,2),\ (736,42,8,2),
+\]
+\[
+  (875,46,9,2),\ (1176,50,4,2),\ (1625,58,3,2),\ (1944,67,10,2),\ (1961,70,15,2).
+\]
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For $L_g(n)$, the $g(n - 1)$ neighbors of any vertex $w$ partition into $g$ disjoint cliques $K_{n - 1}$ (one per parallel class through $w$), so $A_{N(w)} = I_g \otimes (J_{n - 1} - I_{n - 1}) + E_{\mathrm{cross}}$. Two cells on distinct parallel lines through $w$ share at most one line from each of the remaining $g - 2$ parallel classes, so $E_{\mathrm{cross}}$ is $(g - 2)$-regular between every pair of distinct cliques and hence $(g - 1)(g - 2)$-regular overall. On the $(g - 1)$-dimensional subspace of clique-constant vectors orthogonal to $\mathbf{1}$, $A_{N(w)}$ acts via the quotient matrix $(n - 2)I_g + (g - 2)(J_g - I_g)$ with unique eigenvalue $x_q = n - g$; direct expansion (Lean Theorem~3) yields
+\[
+  4\mu\Bigl(f(n - g) - \frac{\lambda}{4} - 1\Bigr) = 2 g(g - 1)(g - 2)(n + 1) \ge 0 \implies f(n - g) \ge \frac{\lambda}{4} + 1 > \frac{\lambda}{4} + \frac{1}{n^2}.
+\]
+On the $g(n - 2)$-dimensional orthogonal complement (zero sum on every clique), $I_g \otimes (J_{n - 1} - I_{n - 1})$ acts as $-I$, so Weyl's inequality and regularity $\|E_{\mathrm{cross}}\|_{\mathrm{op}} \le (g - 1)(g - 2)$ force every eigenvalue $x$ to satisfy $x \le x_{\mathrm{hi}} := (g - 1)(g - 2) - 1 = g^2 - 3g + 1$. We split into two exhaustive regimes:
+\begin{itemize}[leftmargin=1.5em,itemsep=1pt]
+\item \emph{High-$n$ regime ($n \ge g^2 - 3g + 2$):} Here $2 x_{\mathrm{hi}} \le \lambda$, so $f$ is non-increasing on $(-\infty, x_{\mathrm{hi}}]$ and every orthogonal eigenvalue satisfies $f(x) \ge f(x_{\mathrm{hi}})$. Lean Theorem~4 establishes $4\mu(f(x_{\mathrm{hi}}) - \frac{\lambda}{4} - 1) = 2(g - 1)(n - 1)(g^2 - 2g + 2) > 0$.
+\item \emph{Low-$n$ regime ($g + 1 \le n \le g^2 - 3g + 2$, non-empty iff $g \ge 4$):} Subtracting the nonnegative concave product $(n - (g + 1))(g^2 - 3g + 2 - n)$ from $2k(\mu - 2) + 4\mu - \lambda^2$ leaves the strictly positive affine function $(2g^3 - 5g^2 + 4g - 3)(n - g - 1) + (g^4 + 2g^3 - 6g^2 - 1) > 4$ (Lean Theorem~5), proving $4\mu v \mathcal{M} > 0$ and hence $\mathcal{M} > 0$ unconditionally!
+\end{itemize}
+The proof for $S(2, K, V)$ is identical: $N(w)$ partitions into $K$ cliques $K_{r - 1}$ (one per point of block $w$), with $E_{\mathrm{cross}}$ being $(K - 1)$-regular between distinct cliques and $(K - 1)^2$-regular overall. The quotient eigenvalue $x_q = r - 1 - K$ satisfies $4\mu(f(x_q) - \frac{\lambda}{4} - 1) = 2 K^2((K - 2)r + K) > 0$ (Lean Theorem~6). On the clique-orthogonal complement, $x \le x_{\mathrm{hi}} := K^2 - 2K$: for $r \ge K^2 - 2K + 1$, $2 x_{\mathrm{hi}} \le \lambda$ and $4\mu(f(x_{\mathrm{hi}}) - \frac{\lambda}{4} - 1) = 2K(r - 1)(K^2 - 2K + 2) > 0$ (Lean Theorem~7); for $K + 1 \le r \le K^2 - 2K + 1$ ($K \ge 3$), concavity yields $2k(\mu - 2) + 4\mu - \lambda^2 = (r - K - 1)(K^2 - 2K + 1 - r) + (2K^3 - 3K^2 + K)(r - K - 1) + (K^4 + 2K^3 - K^2) > 4$ (Lean Theorem~8), giving $\mathcal{M} > 0$. Part~(3) follows from Lean Theorem~20 and the exhaustive integer feasibility scan in Python Suite~2 (which also certifies concrete $L_3(5), L_4(5), L_3(7), S(2,3,13), S(2,3,15)$ via direct Cartan Schur reduction).
+\end{proof}
+
+\section{Complete All-$(q, e)$ Spectral Diagonalization and Galois Separation of Twisted Grassmann Graphs}\label{sec:twisted}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{fig2_twisted_grassmann_galois_and_golay_sporadic.pdf}
+\caption{\textbf{(a)} All-parameter Galois irrational separation on Orbit~$2$ of van Dam--Koolen's twisted Grassmann graph $\widetilde{J}_q(2e + 1, e)$, illustrated on $11{,}811$-vertex $\widetilde{J}_2(7, 3)$ ($k = 210$, $d_{\mathrm{Choi}} = 1.65 \times 10^{12}$): the universal root $x_+(2, 3) = 12 + \sqrt{197}$ ($\times 6$) drops strictly below $J_2(7, 3)$'s rational minimum $\frac{611}{12} \approx 50.92$ to $49.63$, strictly closer to the vertex than $x_{\mathrm{mid}} = 13$. \textbf{(b)} Complete curvature landscape across all five Golay-code coset DRGs and eleven sporadic arbitrary-diameter DRGs, highlighting the sharp sign split and the two $c_2 = 2$ ceiling breakers Conway--Smith ($63$v) and Hall ($65$v).}
+\label{fig:galois_sporadic}
+\end{figure}
+
+For any prime power $q \ge 2$ and integer $e \ge 2$, let $V = \F_q^{2e + 1}$ and fix a hyperplane $H \subset V$. The \emph{twisted Grassmann graph} $\widetilde{J}_q(2e + 1, e)$ of van Dam and Koolen \cite{vanDamKoolen2005} has vertex set $\mathcal{O}_1 \sqcup \mathcal{O}_2$, where $\mathcal{O}_1$ consists of $(e - 1)$-subspaces $U \subset H$ and $\mathcal{O}_2$ consists of $(e + 1)$-subspaces $W \not\subset H$, with adjacency $\dim(U_1 \cap U_2) = e - 2$ on $\mathcal{O}_1$, $\dim(W_1 \cap W_2) = e$ on $\mathcal{O}_2$, and $U \subset W$ between $\mathcal{O}_1$ and $\mathcal{O}_2$. It is a non-vertex-transitive DRG sharing the exact intersection array of $J_q(2e + 1, e)$: writing $C := [e - 1]_q$, $A := [e]_q = qC + 1 \ge 3$, and $B := [e + 1]_q = qA + 1$,
+\[
+  v = \qbin{2e + 1}{e}, \quad k = q A B = q A(qA + 1), \quad a_1 = q(A + B - 1) - 1 = q^2 A + q A - 1, \quad c_2 = (q + 1)^2.
+\]
+We constructively diagonalize $A_{N(w)}$ in full on \emph{both} vertex orbits for every $(q, e)$.
+
+\begin{theorem}[All-Parameter Diagonalization and Galois Separation of $\widetilde{J}_q(2e + 1, e)$]\label{thm:twisted_all}
+For every prime power $q \ge 2$ and every integer $e \ge 2$ (with $C := [e - 1]_q, A := [e]_q, B := [e + 1]_q$):
+\begin{enumerate}[leftmargin=1.5em,itemsep=2pt]
+\item \emph{Exact Orbit~$1$ Spectrum ($U_0 \in \mathcal{O}_1$, purely rational):} $A_{N(U_0)}$ has the exact same $5$ rational eigenvalues as $J_q(2e + 1, e)$, with shifted multiplicities:
+\begin{equation}\label{eq:o1_spec}
+\begin{aligned}
+  \spec(A_{N(U_0)}) = \Bigl\{
+    &a_1\,(\times 1),\; q^2 A - 1\,(\times C),\; q(A - 1) - 1\,(\times(qB - 1)),\\
+    &-1\,(\times(q - 1)CB),\; -(q + 1)\,(\times C((q^2 - q + 1)B - 1))
+  \Bigr\}.
+\end{aligned}
+\end{equation}
+\item \emph{Exact Orbit~$2$ Spectrum ($W_0 \in \mathcal{O}_2$, universal Galois quadratic factor):} $A_{N(W_0)}$ decomposes orthogonally into $5$ rational eigenspaces plus the $(A - 1)$-fold universal quadratic polynomial
+\begin{equation}\label{eq:galois_poly}
+  P_{q, e}(x) := x^2 - (q^2 A - q - 2)x - (q^3 A - q - 1), \qquad \Delta(q, e) = q^2\bigl(q^2 A^2 + 2(q - 2)A + 1\bigr),
+\end{equation}
+giving the complete $7$-level spectrum (total multiplicity $k$):
+\begin{equation}\label{eq:o2_spec}
+\begin{aligned}
+  \spec(A_{N(W_0)}) = \Bigl\{
+    &a_1\,(\times 1),\; x_+(q, e)\,(\times(A - 1)),\; qA - 1\,(\times(A - 1)),\; q(A - 1) - 1\,(\times q^e),\\
+    &-1\,(\times((q^2 - q)A^2 + (q - 2)A + 1)),\; x_-(q, e)\,(\times(A - 1)),\\
+    &-(q + 1)\,(\times qA(A - 1))
+  \Bigr\},
+\end{aligned}
+\end{equation}
+where $x_\pm(q, e) = \frac{1}{2}\bigl(q^2 A - q - 2 \pm q\sqrt{q^2 A^2 + 2(q - 2)A + 1}\bigr)$.
+\item \emph{Universal $\Q$-Irreducibility, Global Saturation, and Strict Galois Separation:} For every $q \ge 2$ and $e \ge 2$:
+\begin{itemize}[leftmargin=1.5em,itemsep=1pt]
+\item $P_{q,e}(x)$ is \emph{irreducible over $\Q$} via the consecutive-square sandwich $(qA)^2 < q^2 A^2 + 2(q - 2)A + 1 < (qA + 1)^2$;
+\item $\widetilde{J}_q(2e + 1, e)$ unconditionally saturates the global triangle ceiling across both orbits:
+\[
+  \kcb\bigl(\Lgen_{\widetilde{J}_q(2e+1,e)}\bigr) = \frac{q^2 A + q A - 1}{4} + \qbin{2e + 1}{e}^{-1};
+\]
+\item $f(x_+(q, e))$ is the \emph{unique global excited BSM minimum} on Orbit~$2$, strictly separating $\widetilde{J}_q(2e + 1, e)$ from $J_q(2e + 1, e)$ for \emph{all} $(q, e)$:
+\begin{equation}\label{eq:all_qe_sep}
+  \frac{a_1}{4} + \frac{1}{v} \;<\; \frac{a_1}{4} + 1 \;<\; f\bigl(x_+(q, e)\bigr) \;<\; f(q^2 A - 1) = \lambda_1^{\min}\bigl(J_q(2e + 1, e)\bigr).
+\end{equation}
+\end{itemize}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\emph{Part~(2) (Orbit~$2$ constructive diagonalization):} Fix $W_0 \not\subset H$ and set $S_0 := W_0 \cap H$ ($\dim S_0 = e$). Partition $N(W_0) = T_1 \sqcup T_{2b1} \sqcup T_{2b2}$ where $T_1 = \{U \subset S_0 : \dim U = e - 1\}$ ($|T_1| = A$), $T_{2b1} = \{W \supset S_0 : W \ne W_0, W \not\subset H\}$ ($|T_{2b1}| = q^e - 1 = (q - 1)A$), and $T_{2b2} = \{W \not\subset H : \dim(W \cap W_0) = e,\; W \cap W_0 \ne S_0\}$ ($|T_{2b2}| = q^2 A^2$). First, $T_1 \cup T_{2b1}$ induces a clique $K_{qA}$. Second, each $W \in T_{2b2}$ uniquely determines an $e$-subspace $I(W) := W \cap W_0 \ne S_0$ of $W_0$ ($qA$ choices, partitioned into $A$ blocks of size $q$ by $U(W) := I(W) \cap S_0 \in T_1$), a projective line $L(W) := (W + W_0)/W_0$ in $V/W_0 \cong \F_q^e$ ($A$ choices), and one of the $q$ lines $W/I(W) \ne W_0/I(W)$ in $(W_0 + L(W))/I(W) \cong \F_q^2$. Two vertices in $T_{2b2}$ are adjacent iff $I_1 = I_2$ or $L_1 = L_2$, so $T_{2b2}$ is the exact $q$-blowup $\mathrm{blowup}_q(K_{qA} \square K_A)$ indexed by $[A]_U \times [q]_r \times [A]_L \times [q]_s$. Between blocks: $U \in T_1$ connects to every $W \in T_{2b2}$ with $U(W) = U$ (independent of $r, L, s$); and $T_{2b1}$ indexes pairs $[A]_L \times [q - 1]_t$ (via $L(W') := (W' + W_0)/W_0$), where $W' \in T_{2b1}$ connects to every $W \in T_{2b2}$ with $L(W) = L(W')$. Decomposing orthogonally along the tensor factors yields six exact invariant sectors (Lean Theorems~9--10):
+\begin{enumerate}[label=(\roman*),leftmargin=1.8em,itemsep=1pt]
+\item \emph{$[q]_s$-variation} ($\dim q(q-1)A^2$) and \emph{$[q-1]_t$-variation in $T_{2b1}$} ($\dim(q-2)A$): decoupled from all other blocks, eigenvalue $-1$.
+\item \emph{$[q]_r$-variation $\otimes$ constant $[A]_L, [q]_s$} ($\dim(q-1)A$): decoupled, eigenvalue $q(A - 1) - 1$.
+\item \emph{$([A]_U \times [q]_r)$-variation $\otimes$ $[A]_L$-variation $\otimes$ constant $[q]_s$} ($\dim(qA - 1)(A - 1)$): decoupled, eigenvalue $-(q + 1)$.
+\item \emph{Sector $[A]_U$ ($\sum_U = 0$, dim $A - 1$) coupling $T_1$ with $T_{2b2}$:} acts via $M_U = \bigl(\begin{smallmatrix} -1 & q^2 A \\ 1 & qA - q - 1 \end{smallmatrix}\bigr)$, whose characteristic polynomial factors identically as $(x - (qA - 1))(x + (q + 1))$ (Lean Theorem~10).
+\item \emph{Sector $[A]_L$ ($\sum_L = 0$, dim $A - 1$) coupling $T_{2b1}$ with $T_{2b2}$:} acts via
+\[
+  M_L = \begin{pmatrix} -1 & q^2 A \\ q - 1 & q^2 A - q - 1 \end{pmatrix}, \qquad \det(x I_2 - M_L) = P_{q,e}(x) = x^2 - (q^2 A - q - 2)x - (q^3 A - q - 1)
+\]
+with exact multiplicity $A - 1$ (Lean Theorem~9).
+\item \emph{Constant $3 \times 3$ block} on $(T_1, T_{2b1}, T_{2b2})$: has eigenvector $(1,1,1)^T$ with eigenvalue $a_1$, eigenvector $(q-1, -1, 0)^T$ with eigenvalue $-1$, and trace-determined third eigenvalue $q(A - 1) - 1$ (Lean Theorem~10).
+\end{enumerate}
+The six dimensions sum identically to $q^2 A^2 + qA = k$ (Lean Theorem~10), yielding \eqref{eq:o2_spec}.
+
+\emph{Part~(1) (Orbit~$1$ constructive diagonalization):} Fix $U_0 \subset H$ ($\dim U_0 = e - 1$). Every neighbor in $N(U_0) = T_1 \sqcup T_2$ determines a unique $e$-subspace $Y \subset H$ containing $U_0$ ($B = [e + 1]_q$ choices: $Y = U + U_0$ for $U \in T_1$ and $Y = W \cap H$ for $W \in T_2$). Within each fiber $F_Y$, $F_Y^{(1)} \sqcup F_Y^{(2)}$ (sizes $qC$ and $q^e$) forms a clique $K_{qA}$; between distinct fibers $Y_1 \ne Y_2$, there are zero $T_1$--$T_2$ edges, $T_1$ induces $\mathrm{blowup}_q(K_C \square K_B)$, and $T_2$ identifies with the $q^e B$ affine lines of $\mathrm{AG}(e + 1, q) = (V/U_0 \setminus H/U_0)/\F_q^\times$ (each $W \in F_Y^{(2)}$ is an affine line of direction $Y/U_0$, adjacent across directions iff intersecting in a point!). Letting $N \in \{0, 1\}^{q^{e+1} \times q^e B}$ be the point--line incidence matrix of $\mathrm{AG}(e + 1, q)$, we have $A_{T_2} = N^T N - (q + 1)I + I_B \otimes J_{q^e}$ with $N N^T = (B - 1)I + J$, whose nontrivial eigenvalue $B - 1 = qA$ has multiplicity $q^{e+1} - 1 = (q - 1)B$. Because each parallel class covers $\mathrm{AG}(e + 1, q)$ once, $N(u \otimes \mathbf{1}_{q^e}) = 0$ for all $u \in \mathbf{1}_B^\perp$, so $N^T N$ and $I_B \otimes J_{q^e}$ commute and decompose $N(U_0)$ orthogonally: the fiber-constant $\mathbf{1}_B^\perp$ block $M_B^{(1)} = \bigl(\begin{smallmatrix} q(C-1)-1 & q^e \\ qC & q^e-q-1 \end{smallmatrix}\bigr)$ yields $\{q(A-1)-1, -(q+1)\}$ ($\times(B-1)$ each), the constant block $M_{\mathrm{const}}^{(1)}$ yields $\{a_1, q^2 A - 1\}$, the fiber-orthogonal $T_2$ block yields $q(A-1)-1\,(\times(q-1)B)$ and $-(q+1)$, and the fiber-orthogonal $T_1$ block yields $q^2 A - 1\,(\times(C-1))$, $-1\,(\times(q-1)CB)$, and $-(q+1)$ (Lean Theorem~11), proving \eqref{eq:o1_spec}.
+
+\emph{Part~(3) (Diophantine irreducibility, saturation, and Galois ordering):} Writing $D := q^2 A^2 + 2(q - 2)A + 1$, Lean Theorem~12 proves $(qA)^2 < D < (qA + 1)^2$ for all $q \ge 2, A \ge 3$, so $D$ is never a square and $P_{q,e}(x)$ is irreducible over $\Q$. Setting $x_0 := q^2 A - \frac{q + 2}{2}$, Lean Theorem~13 establishes $\frac{a_1}{2} < x_0 < x_+(q, e) < x_{\mathrm{big}} = q^2 A - 1$ (via $P_{q,e}(x_0) < 0 < P_{q,e}(x_{\mathrm{big}})$) and $(x_{\mathrm{big}} - \frac{a_1}{2}) < (\frac{a_1}{2} - (qA - 1))$, proving that $x_+(q, e)$ is strictly closer to the parabola vertex than every other nontrivial eigenvalue of $A_{N(W_0)}$! By parabola symmetry and monotonicity on $[\frac{a_1}{2}, \infty)$, $f(x_0) < f(x_+(q, e)) < f(x_{\mathrm{big}})$ (Lean Theorem~15), and Lean Theorem~14 proves $16 c_2(f(x_0) - \frac{a_1}{4} - 1) = 4q(2A^2 q(q^2 - 1) + 6Aq + 2A + q + 2) > 0$, establishing \eqref{eq:all_qe_sep} and global ceiling saturation across both orbits for all $(q, e)$. Python Suite~3 certifies \eqref{eq:o1_spec}--\eqref{eq:all_qe_sep} via exact fraction-free Bareiss integer nullities and rational $LDL^T$ inertia on both orbits of $(q, e) = (2, 2)$ ($k = 42$), $(3, 2)$ ($k = 156$), and $(2, 3)$ ($k = 210$, $v = 11{,}811$, $d_{\mathrm{Choi}} = 1.65 \times 10^{12}$).
+\end{proof}
+
+\section{Golay-Code Coset and Sporadic Arbitrary-Diameter DRGs}\label{sec:golay_sporadic}
+
+\begin{theorem}[Complete Curvature Classification of Golay-Code and Sporadic DRGs]\label{thm:golay_sporadic}
+The exact complete Bakry--\'Emery Ricci curvatures of all five binary and ternary Golay-code coset DRGs and the eleven flagship sporadic arbitrary-diameter DRGs of Brouwer--Cohen--Neumaier \cite{BCN1989} are given in Table~\ref{tab:golay_sporadic}. In particular:
+\begin{enumerate}[leftmargin=1.5em,itemsep=1pt]
+\item Over $\F_2$, the binary Golay coset graphs $[24,12,8]$, $[23,12,7]$, and $[22,12,6]$ have $a_1 = 0, c_2 = 2$ (minimum distances $8, 7, 6 \ge 5$) and saturate at $\kcb = \frac{1}{4096}, \frac{1}{2048}, \frac{1}{1024}$.
+\item Over $\F_3$, every coordinate yields a triangle $\{0, +e_i, -e_i\}$ since $(+e_i) - (-e_i) = -e_i$ has weight~$1$, giving $a_1 = 1, c_2 = 2$ and $\mathcal{M} > 0$: the extended ternary Golay $[12,6,6]$ coset graph ($729$v, $D = 3$) has exact $\kcb = \frac{1}{4} + \frac{1}{729} = \frac{733}{2916}$, and the perfect ternary Golay $[11,6,5]$ Berlekamp--van Lint--Seidel graph ($243$v, $D = 2$) has $\kcb = \frac{1}{4} + \frac{1}{243} = \frac{247}{972}$.
+\item The $759$-vertex Witt $M_{24}$ near hexagon ($D = 3$, $(30, 1, 3)$, $d_{\mathrm{Choi}} = 4.37 \times 10^8$) has $\mathcal{M} > 0$ and $\kcb = \frac{763}{3036}$, while every $c_2 = 1$ sporadic DRG (Coxeter, Wells, Sylvester, Perkel, Foster, Biggs--Smith, Witt $M_{22}$, Livingstone $J_1$) satisfies the exact negative law $\kcb = 1 - \frac{k}{2} \le -\frac{1}{2}$.
+\end{enumerate}
+\end{theorem}
+
+\begin{table}[t]
+\centering
+\caption{Complete Quantum Ricci Curvature Classification of Golay-Code Coset DRGs and Sporadic Arbitrary-Diameter DRGs (Certified by Lean Theorems~2, 17--19 and Python Suites~1, 4, 5).}
+\label{tab:golay_sporadic}
+\footnotesize
+\renewcommand{\arraystretch}{1.24}
+\setlength{\tabcolsep}{4.0pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+Graph / Code Family & Vertices $v$ & Diam.\ $D$ & $(k, a_1, c_2)$ & Exact $\kcb(\Lgen_G)$ & Ceiling Status & Verification Layer \\
+\midrule
+Extended Binary Golay $[24, 12, 8]$ & $4{,}096$ & $4$ & $(24, 0, 2)$ & $1/4096$ & Saturates ($\mathcal{M}>0$) & Exact $\F_2$ code + Lean Thm~17 \\
+Perfect Binary Golay $[23, 12, 7]$ & $2{,}048$ & $3$ & $(23, 0, 2)$ & $1/2048$ & Saturates ($\mathcal{M}>0$) & Exact $\F_2$ code + Lean Thm~17 \\
+Shortened Binary Golay $[22, 12, 6]$ & $1{,}024$ & $3$ & $(22, 0, 2)$ & $1/1024$ & Saturates ($\mathcal{M}>0$) & Exact $\F_2$ code + Lean Thm~17 \\
+Extended Ternary Golay $[12, 6, 6]$ & $729$ & $3$ & $(24, 1, 2)$ & $733/2916$ & Saturates ($\mathcal{M}>0$) & Exact $\F_3$ code + Lean Thm~17 \\
+Perfect Ternary Golay $[11, 6, 5]$ & $243$ & $2$ & $(22, 1, 2)$ & $247/972$ & Saturates ($\mathcal{M}>0$) & Exact $\F_3$ code + Lean Thm~17 \\
+\midrule
+Witt $M_{24}$ Near Hexagon & $759$ & $3$ & $(30, 1, 3)$ & $763/3036$ & Saturates ($\mathcal{M}>0$) & Lean Thm~18 + Suite~5 \\
+\textbf{Conway--Smith ($3\cdot S_7$)} & $\mathbf{63}$ & $\mathbf{4}$ & $\mathbf{(10, 3, 2)}$ & $\mathbf{3/4}$ & \textbf{BREAKS ($-\frac{1}{63}$)} & \textbf{Cartan Schur + Lean Thm~2} \\
+\textbf{Hall--Doro ($\mathrm{PSL}_2(25)$)} & $\mathbf{65}$ & $\mathbf{3}$ & $\mathbf{(10, 3, 2)}$ & $\mathbf{3/4}$ & \textbf{BREAKS ($-\frac{1}{65}$)} & \textbf{Cartan Schur + Lean Thm~2} \\
+\midrule
+Coxeter Graph & $28$ & $4$ & $(3, 0, 1)$ & $-1/2$ & Breaks ($c_2=1$) & Cartan Schur + Lean Thm~19 \\
+Foster Graph & $90$ & $8$ & $(3, 0, 1)$ & $-1/2$ & Breaks ($c_2=1$) & Lean Thm~19 + Suite~5 \\
+Biggs--Smith Graph & $102$ & $7$ & $(3, 0, 1)$ & $-1/2$ & Breaks ($c_2=1$) & Lean Thm~19 + Suite~5 \\
+Wells (Armanios--Wells) Graph & $32$ & $4$ & $(5, 0, 1)$ & $-3/2$ & Breaks ($c_2=1$) & Cartan Schur + Lean Thm~19 \\
+Sylvester Graph & $36$ & $3$ & $(5, 0, 1)$ & $-3/2$ & Breaks ($c_2=1$) & Cartan Schur + Lean Thm~19 \\
+Perkel Graph & $57$ & $3$ & $(6, 0, 1)$ & $-2$ & Breaks ($c_2=1$) & Lean Thm~19 + Suite~5 \\
+Witt $M_{22}$ Graph & $330$ & $4$ & $(7, 0, 1)$ & $-5/2$ & Breaks ($c_2=1$) & Lean Thm~18 + Suite~5 \\
+Livingstone Graph ($J_1$) & $266$ & $4$ & $(11, 0, 1)$ & $-9/2$ & Breaks ($c_2=1$) & Lean Thm~18 + Suite~5 \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\begin{proof}
+Python Suite~4 explicitly builds the generator matrices of $[24, 12, 8]$ over $\F_2$ and $[12, 6, 6]$ / $[11, 6, 5]$ over $\F_3$, exhaustively enumerates all $4{,}096$ binary and $729$ ternary codewords to confirm exact weight enumerators, and directly verifies $a_1 = 0, c_2 = 2$ (binary) and $a_1 = 1, c_2 = 2$ (ternary) on the syndrome Cayley graphs, paired with Lean Theorem~17. Suite~5 explicitly constructs Coxeter ($28$v, Fano antiflags), Wells ($32$v, $\F_2$-cocycle double cover of Clebsch), and Sylvester ($36$v, edge-neighborhood deletion of Hoffman--Singleton), verifying direct Cartan Schur matches over $\Q$, while Lean Theorems~18--19 certify the remaining sporadic parameter margins and $c_2 = 1$ evaluations.
+\end{proof}
+
+\section{Dual Machine Verification Architecture and Open Problems}\label{sec:verify}
+
+All results are dual-verified with zero floating-point arithmetic in the public MIT repository (GitHub Actions CI green):
+\begin{center}
+  \url{https://github.com/lluiseriksson/drg-ceiling-breakers-twisted-grassmann-ricci}
+\end{center}
+\begin{enumerate}[leftmargin=1.5em,itemsep=2pt]
+\item \textbf{Layer~1 --- Standalone Zero-Mathlib Lean~4.36.0:} The standalone module\\
+  {\small\texttt{lean/DrgCeilingBreakersTwistedGrassmann.lean}}\\
+  formalizes $20$ substantive all-parameter theorems (\texttt{-DwarningAsError=true}, \texttt{Init}-only, zero \texttt{sorry}, zero custom axioms, zero \texttt{native\_decide}).
+\item \textbf{Layer~2 --- AST-Audited Zero-Float Exact $\Q$ Suite:} The pure standard-library script\\
+  {\small\texttt{verify/verify\_zero\_float.py}}\\
+  (\texttt{fractions.Fraction}, fraction-free Bareiss integer nullity, Bunch--Kaufman $LDL^T$ inertia, Gauss--Jordan inverse), runtime AST-audited (\texttt{ZERO\_FLOAT\_AST\_CLEAN}), certifies all $6$ suites with deterministic digest
+\[
+  {\small\texttt{master\_sha256} = \texttt{b66eb4a1f78e7752e71d36814404e910846eee1621f92f4f763d78ef82adc934}.}
+\]
+\end{enumerate}
+
+\begin{table}[t]
+\centering
+\caption{Exact theorem-to-artifact verification boundary for \texttt{ARR-2026-7P63PBWP1H9E5S2S} v1.}
+\label{tab:verify}
+\footnotesize
+\renewcommand{\arraystretch}{1.24}
+\setlength{\tabcolsep}{3.5pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}llll@{}}
+\toprule
+Paper Result & Layer~1 (Lean~4.36.0, 20 Thms) & Layer~2 (Exact $\Q$ Python, 6 Suites) & Analytic Component \\
+\midrule
+Thm~\ref{thm:petersen} ($c_2=2$ breakers) & Thms~1--2 ($c_2=2$ law, Hall's 3 graphs) & Suite~1 (21v, 63v, 65v + Cartan Schur) & Hall (1980) classification \cite{Hall1980} \\
+Thm~\ref{thm:latin_steiner} ($L_g(n)$, Steiner, SRG) & Thms~3--8, 20 (quotient/Weyl/concavity) & Suite~2 (5 graphs + $v\le 2000$ scan) & Clique decomposition + Weyl \\
+Thm~\ref{thm:twisted_all} (all-$(q,e)$ $\widetilde{J}_q$) & Thms~9--16 (blocks, Diophantine, ordering) & Suite~3 (Bareiss+$LDL^T$ $(2,2),(3,2),(2,3)$) & $\mathrm{AG}(e+1,q)$ + $T_{2b2}$ tensor blocks \\
+Thm~\ref{thm:golay_sporadic} (Golay \& Sporadic) & Thms~17--19 (5 Golay + 8 sporadic) & Suites~4--5 (exact $\F_2/\F_3$ codes + Cartan) & BCN \cite{BCN1989} Ch.~11 \& 13 arrays \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\paragraph{Open Problems.}
+\begin{enumerate}[leftmargin=1.5em,itemsep=1pt]
+\item \emph{Existence of a $D = 2$, $\mu \ge 2$ SRG Ceiling Breaker:} Does any of the $10$ sporadic $\mu = 2$ SRG parameter sets with $v \le 2000$ (beginning with $\mathrm{srg}(85, 14, 3, 2)$) both exist and break the triangle ceiling, or is $D \ge 3$ mandatory for every $c_2 \ge 2$ ceiling-breaking DRG?
+\item \emph{All-Parameter $c_2 = 2$ Ceiling Breakers Beyond Locally Petersen:} Do there exist infinite families of $c_2 = 2$ DRGs (e.g., antipodal covers of SRGs with $a_1 \ge 3$) that break the triangle ceiling for arbitrarily large $v$?
+\item \emph{Complete Classification of Non-Vertex-Transitive DRGs:} Beyond van Dam--Koolen's $\widetilde{J}_q(2e+1, e)$, do other non-vertex-transitive DRGs (e.g., twisted dual polar or Munemasa--Koolen constructions) exhibit analogous Galois-conjugate BSM orbit splitting?
+\end{enumerate}
+
+\begin{thebibliography}{9}
+\bibitem{BakryEmery1985} D.~Bakry and M.~\'Emery, \emph{Diffusions hypercontractives}, S\'eminaire de Probabilit\'es XIX, Lecture Notes in Math.\ \textbf{1123} (1985), 177--206.
+\bibitem{BCN1989} A.~E.~Brouwer, A.~M.~Cohen, and A.~Neumaier, \emph{Distance-Regular Graphs}, Ergebnisse der Mathematik und ihrer Grenzgebiete, Vol.~18, Springer, Berlin, 1989.
+\bibitem{CarlenMaas2017} E.~A.~Carlen and J.~Maas, \emph{Gradient flow and entropy inequalities for quantum Markov semigroups with detailed balance}, J.\ Funct.\ Anal.\ \textbf{273} (2017), 1810--1869.
+\bibitem{Hall1980} J.~I.~Hall, \emph{Locally Petersen graphs}, J.\ Graph Theory \textbf{4} (1980), 173--187.
+\bibitem{LiJungeRouze2022} H.~Li, M.~Junge, and C.~Rouz\'e, \emph{Complete modified logarithmic Sobolev inequalities for quantum Markov semigroups}, J.\ Funct.\ Anal.\ \textbf{283} (2022), 109551.
+\bibitem{vanDamKoolen2005} E.~R.~van Dam and J.~H.~Koolen, \emph{A new family of distance-regular graphs with unbounded diameter}, Invent.\ Math.\ \textbf{162} (2005), 189--193.
+\bibitem{ErikssonC18} L.~Eriksson, \emph{The Nonlocal Quantum Bochner--Sherman--Morrison Formula for Davies Graphs, Exponential Hypercube Curvature, and Coherent Healing}, AIRR \texttt{ARR-2026-598NVGA40Z8Z980X} (2026).
+\bibitem{ErikssonC20} L.~Eriksson, \emph{The Universal Strongly Regular Graph Quantum Ricci Master Equation}, AIRR \texttt{ARR-2026-2F5ZQCTWKZ803TTQ} (2026).
+\bibitem{ErikssonC21} L.~Eriksson, \emph{The Arbitrary-Diameter Distance-Regular Graph Quantum Ricci Master Equation: Complete Classification Across All Classical Bannai--Ito Association Schemes}, AIRR \texttt{ARR-2026-75DC6J4B258428GV} (2026).
+\end{thebibliography}
+
+\end{document}
